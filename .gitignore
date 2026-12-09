@@ -1,0 +1,12 @@
+.godot/
+.mono/
+bin/
+obj/
+*.translation
+export_presets.cfg
+.vs/
+.vscode/
+.idea/
+*.user
+# Raw Meshy downloads before cleanup (commit only processed assets)
+assets/_incoming/
