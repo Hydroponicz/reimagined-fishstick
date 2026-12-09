@@ -13,8 +13,10 @@ No enemies, no fail states: just you, your friends, a soundtrack and a factory t
 ## Design pillars
 Use these to settle every "should we add X?" question.
 
-1. **Chill first.** No combat, no hunger, no timers, no losing progress. Hazards (meteor
-   showers, solar storms) are optional world settings and off by default.
+1. **Chill moment to moment.** No combat, no hunger, no punishing mechanics. Hazards
+   (meteor showers, solar storms) are optional world settings and off by default. The one
+   source of pressure is the asteroid countdown in **Hardcore** mode, which is a big,
+   slow, shared goal you plan around, never a twitchy timer. **Relaxed** mode has no way to lose.
 2. **The factory must grow.** There is always a visible next goal that needs *more*:
    more throughput, a new resource, a bigger asteroid. Numbers go up and you can see them
    go up (items/min readouts, a giant orbital progress bar).
@@ -39,13 +41,39 @@ Use these to settle every "should we add X?" question.
 - **Tone:** hopeful, a bit tongue-in-cheek (grant paperwork, PR-hungry sponsors, a mission
   controller who is way too excited about iron plates). Not grim. This is a chill game.
 
-### Keeping a doomsday asteroid chill
-A countdown clashes with pillar 1, so:
-- **Default ("Relaxed")**: no real-time deadline. The impact date is a story device that only
-  moves when *you* hit milestones. You can never lose.
-- **Optional "Deadline" world setting** for players who want pressure: a real countdown in
-  in-game days, generous, with a "keep playing anyway" outcome rather than game over.
-- Show progress as positive (deflection %, path bending away) rather than a ticking clock.
+### Game modes: Hardcore (recommended) and Relaxed
+Chosen when starting a new world. The menu shows Hardcore first, marked **Recommended**:
+losing and starting over is part of the fun.
+
+**Hardcore (recommended)**
+- A real countdown to impact, measured in **in-game days** that pass only while the game is
+  running (never while everyone is offline).
+- Divert the asteroid before the countdown ends, or **it hits Earth and the run is over**.
+  Give it a memorable ending: Mission Control's last broadcast, the impact seen from the
+  asteroid, a run summary (items made, deflection reached, best moments), then "Try again".
+- **One autosave per world, no manual saves or reloading old saves**, or losing doesn't mean
+  anything. The save is deleted (or kept as a read-only "memorial") when Earth is destroyed.
+- The whole crew wins or loses together.
+
+**Relaxed**
+- The impact date is story only and moves when you hit milestones. You can't lose. For players
+  who just want to build, and for free play after a win.
+
+**What makes restarting fun (this needs design, not just a mode flag)**
+- **Runs need a sensible length.** Target ~6–12 hours for a first win, so a loss costs an
+  evening or two rather than a month. Tune the countdown per difficulty (e.g. Generous /
+  Standard / Tight).
+- **Every run is different:** random asteroid seed (layout, deposits, rare minerals), random
+  contract offers and sponsors, possibly a random "asteroid trait" (iron-rich, unstable spin,
+  ice core) that changes the best strategy.
+- **What you know carries over, not what you own.** Players get better at planning. Consider
+  small meta-progression: cosmetics, a "PDC veteran" badge, extra starting-grant options
+  unlocked by past runs. Avoid permanent power upgrades that make later runs trivial.
+- **Near misses feel good:** show how close you got ("Deflection 87%, missed by 4 days") so
+  people instantly want another go.
+- **Readable pacing:** Mission Control shows "projected deflection at current throughput vs
+  days left" so you always know if you're on track, early enough to fix it calmly.
+- Later: weekly shared seed / leaderboard for fastest deflection, if players want it.
 
 ### Naming
 Don't use NASA, ESA or other real agencies' names or logos: their branding rules don't
@@ -90,7 +118,8 @@ Each step removes manual work and multiplies throughput, which is the "factory m
 - **Research**: from contracts and from rare **samples** (new minerals found while exploring)
   that you carry home personally. Spent at the R&D lab on unlocks. Samples keep explorers
   happy, contracts keep builders happy.
-- **No bankruptcy.** If you're broke, a basic free grant always covers one launch. Chill.
+- **No bankruptcy.** If you're broke, a basic free grant always covers one launch. In
+  Hardcore, being broke costs you *time*, which is the real resource.
 - Early trips must not feel grindy: aim for the first automation unlock after ~3–4 hauls.
 
 ## Progression (first pass)
@@ -170,7 +199,8 @@ east") to the host. Each tick the host applies queued commands, steps the sim, a
 exist in the same Godot world far apart (e.g. Earth Base 100 km away on another axis), and
 the simulation tracks both (rocket inventories, trips in progress, Earth contracts). Each player
 only renders what's near them. A rocket trip is a sim object with a launch tick and arrival
-tick, so it stays deterministic and in sync like everything else.
+tick, so it stays deterministic and in sync like everything else. The Hardcore countdown is
+also sim state (impact tick), so every peer agrees on exactly when the game ends.
 
 **Scaling plan** (when factories get big): only tick buildings that can do something ("sleep"
 idle machines), belts as segments instead of per-tile objects, chunked rendering with
@@ -186,7 +216,8 @@ Evaluate both in milestone 3 and pick whichever is cleanest with current Godot.
 ## Milestones
 1. **Vertical slice (now):** walk, place miner/belt/smelter/storage, 4-player LAN co-op. ✅ skeleton
 2. **Fun check:** the Earth ↔ asteroid loop: Earth Base greybox, rocket travel, cargo hold,
-   Funding + Research, a contracts board, assemblers + 6–8 recipes, save/load, build menu. *Exit: is it fun for 1 hour solo
+   Funding + Research, a contracts board, assemblers + 6–8 recipes, save/load, build menu.
+   Countdown + game-over flow for Hardcore, so we can start tuning run length early. *Exit: is it fun for 1 hour solo
    and with 2 friends?* Iterate here until yes.
 3. **Steam co-op:** Steam lobbies/relay, invites, Steam Cloud saves. Art style decided; first
    Meshy machines in.
