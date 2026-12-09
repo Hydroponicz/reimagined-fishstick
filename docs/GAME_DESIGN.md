@@ -1,12 +1,14 @@
 # Asteroid Factory — Design Doc (living document)
 
-*Working title. Chill, first-person, 1–4 player co-op factory building on huge asteroids.*
+*Working title. Chill, first-person, 1–4 player co-op factory building on the asteroid that is about to hit Earth.*
 
 ## Pitch
-Land a small ship on a giant asteroid, find ore, and build a factory that grows from a
-single miner to a sprawling, humming machine. Ship products into orbit to unlock new tech
-and fly on to bigger, stranger asteroids. No enemies, no fail states: just you, your friends,
-a soundtrack and a factory that must grow.
+A giant asteroid is on course for Earth. With a stack of government grants and enough money
+for a few rockets, you and up to three friends launch mining gear to the rock itself, start
+digging, and ship ore home for funding and research. Trip by trip, the shuttle runs become
+automated cargo lines, and the factory grows until it does the impossible: **mass drivers
+flinging mined rock off the asteroid push it off its collision course.** The factory saves the world.
+No enemies, no fail states: just you, your friends, a soundtrack and a factory that must grow.
 
 ## Design pillars
 Use these to settle every "should we add X?" question.
@@ -21,28 +23,89 @@ Use these to settle every "should we add X?" question.
 4. **Readable at a glance in first person.** Every machine shows its state from 20 m away
    (lights, spinning parts, steam). Belts show what they carry.
 
+## Story and setting
+- **The threat:** asteroid *(name TBD, e.g. "Goliath")*, a rock dozens of kilometres across,
+  is on course for Earth. Too big to blow up and too big to nudge with one rocket.
+- **The plan:** an international **Planetary Defense Coalition** (fictional; see "Naming"
+  below) funds private crews to mine it. Ore shipped home pays for the program. Mining
+  infrastructure on the rock becomes the means to move it.
+- **The twist that ties the factory to the story:** throwing mass off an asteroid pushes it
+  the other way. That's a real proposed deflection method (mass-driver propulsion). So the late
+  game is literally "build enough throughput to steer a planet-killer". The more your factory
+  makes, the more the projected impact path bends away from Earth on the big screen at
+  Mission Control.
+- **After the save:** the asteroid gets parked in a safe orbit and becomes your permanent
+  base. Endless sandbox, plus new asteroids/moons to mine as updates.
+- **Tone:** hopeful, a bit tongue-in-cheek (grant paperwork, PR-hungry sponsors, a mission
+  controller who is way too excited about iron plates). Not grim. This is a chill game.
+
+### Keeping a doomsday asteroid chill
+A countdown clashes with pillar 1, so:
+- **Default ("Relaxed")**: no real-time deadline. The impact date is a story device that only
+  moves when *you* hit milestones. You can never lose.
+- **Optional "Deadline" world setting** for players who want pressure: a real countdown in
+  in-game days, generous, with a "keep playing anyway" outcome rather than game over.
+- Show progress as positive (deflection %, path bending away) rather than a ticking clock.
+
+### Naming
+Don't use NASA, ESA or other real agencies' names or logos: their branding rules don't
+allow implied endorsement, and a fictional coalition is ours to shape. Candidates: Planetary
+Defense Coalition (PDC), Global Impact Response Office, Project Bedrock. Sponsors can be
+fictional companies with funny names (cosmetics on rockets = sponsor decals).
+
+## Two places: Earth and the asteroid
+**Earth Base (hub, small):** launch pad, Mission Control (contracts board, impact tracker),
+R&D lab (spend research), hangar (rocket upgrades, cosmetics), a cafeteria for co-op hangouts.
+Hand-built, cosy, mostly no factory building here. It is the "home" between trips.
+
+**The asteroid (the factory):** where all the building happens, as already designed.
+
+**Travel:** a launch is an event, not a chore. Board a rocket together, short launch sequence
+(skippable after the first few), ~30–60 s of flight with a view out the window, landing.
+During flight you can open the planner/research UI. Players can travel separately: one can be
+on Earth spending research while others build.
+
 ## Core loop
-1. **Explore** the asteroid on foot (low gravity, floaty jumps, later a jetpack) and scan for deposits.
-2. **Extract**: place miners on ore.
-3. **Process**: belts → smelters → assemblers → higher-tier parts.
-4. **Deliver** parts to the **Orbital Uplink** to fill milestone orders.
-5. **Unlock** new machines, belt tiers, power, cosmetics.
-6. **Expand**: the factory outgrows the asteroid's ore or needs a resource found
-   elsewhere → fly the shared ship to a new, bigger asteroid. Old factories keep running
-   and can feed the new one through orbital cargo links.
+1. **Fund** at Earth Base: accept a grant contract, buy/upgrade gear, load the rocket.
+2. **Launch** to the asteroid, **land**, explore (low gravity) and find deposits.
+3. **Build**: miners → belts → smelters → assemblers → higher-tier parts.
+4. **Haul home**: load cargo into the rocket's hold and fly back. *(Early game: by hand.)*
+5. **Get paid**: deliveries fill contracts → **Funding** (money) and **Research** points.
+6. **Upgrade** the operation, and gradually **automate the haul** (see below).
+7. **Deflect**: late game, mass drivers move the asteroid. The factory must grow.
+
+### Automating the haul (the progression backbone)
+Each step removes manual work and multiplies throughput, which is the "factory must grow" itch:
+1. **Personal haul**: carry crates into the rocket hold, fly them home yourself.
+2. **Cargo pad + loader**: belts fill the rocket automatically; you still fly it.
+3. **Autopilot cargo rockets**: launch on a schedule when full; you never leave the rock.
+4. **Orbital tether / cargo drones**: continuous delivery, rockets free for people.
+5. **Mass driver**: fires processed cargo to Earth orbit *and* pushes the asteroid.
+   Multiple drivers, aimed together = deflection. Endgame throughput goals live here.
+
+## Economy
+- **Funding** (money): earned from delivered goods and contract payouts. Buys rockets,
+  machines, launch costs. Contracts are the "orders board": *"PDC: 200 iron plates, pays
+  $X + 50 Research"*, *"Sponsor: 20 copper wire, logo on your rocket"*.
+- **Research**: from contracts and from rare **samples** (new minerals found while exploring)
+  that you carry home personally. Spent at the R&D lab on unlocks. Samples keep explorers
+  happy, contracts keep builders happy.
+- **No bankruptcy.** If you're broke, a basic free grant always covers one launch. Chill.
+- Early trips must not feel grindy: aim for the first automation unlock after ~3–4 hauls.
 
 ## Progression (first pass)
-| Tier | Theme | New stuff | Goal that pulls you forward |
+| Phase | What you do | New stuff | Pulls you forward |
 |---|---|---|---|
-| 0 Landing | hand-craft | Miner, Belt, Smelter, Storage | First 50 iron plates |
-| 1 Automation | basic lines | Assembler, Splitter, Belt Mk2 | Automate Gears + Wire |
-| 2 Power | energy | Solar panel, Battery, Power poles | Power-limited production |
-| 3 Logistics | scale | Belt Mk3, Lifts, Train/Rail-lite | 300 items/min of a mid part |
-| 4 Orbital | ship | Uplink, Cargo drones, 2nd asteroid | Ship-part orders |
-| 5+ Expansion | new rocks | Ice (water/fuel), Crystal (electronics), Metallic giants | Mega-project (a space station built from your output) |
+| 0 Grant | Earth tutorial, first launch | Starter rocket, miner, belts, smelter, crates | Land and mine first ore |
+| 1 Prospector | Manual hauls | Storage, assembler, cargo hold upgrade | First contracts paid, first research |
+| 2 Operation | Bigger lines, power | Solar, batteries, belt Mk2, cargo pad + loader | Rockets that load themselves |
+| 3 Logistics | Automate the haul | Autopilot cargo rockets, splitters, lifts | Never fly cargo yourself again |
+| 4 Orbital | Continuous supply | Tether / cargo drones, higher-tier parts | Unlock mass driver research |
+| 5 Deflection | Steer the asteroid | Mass drivers, giant thrusters | Bend the impact path to 100% |
+| Post-game | Sandbox | Park the asteroid, new rocks as updates | Mega-projects, cosmetics |
 
-Ideas that fit the pillars: cosmetic unlocks (ship paint, suit colours, machine skins),
-photo mode, a "factory radio" with in-world speakers, pets (a little rover that follows you).
+Ideas that fit the pillars: cosmetic unlocks (rocket paint, sponsor decals, suit colours),
+photo mode, a "factory radio", a pet rover, Mission Control reacting to your milestones.
 
 ## Single player vs co-op
 - **Shared world, shared unlocks, shared inventory network.** No "whose machine is this".
@@ -50,6 +113,8 @@ photo mode, a "factory radio" with in-world speakers, pets (a little rover that 
   player can build at the same scale as four. In co-op they are a nice bonus.
 - **Co-op glue:** ping/marker system, blueprint sharing, player-coloured holograms showing
   what each player is placing, emotes, a shared "orders board" so people pick tasks naturally.
+- **Split up or stick together:** one player can do the Earth run while others build; or
+  everyone rides the rocket together for the launch moment, which is a great co-op beat.
 - **Drop-in/drop-out:** a joining player gets a snapshot and is playing in seconds (already
   how the networking works). The host's save is the world.
 
@@ -101,6 +166,12 @@ east") to the host. Each tick the host applies queued commands, steps the sim, a
 - Late join = send one snapshot (the same bytes as a save file).
 - Player movement is separate and simple: each player owns their body and streams its pose.
 
+**Earth and asteroid in one world.** Players can be in different places, so both sites
+exist in the same Godot world far apart (e.g. Earth Base 100 km away on another axis), and
+the simulation tracks both (rocket inventories, trips in progress, Earth contracts). Each player
+only renders what's near them. A rocket trip is a sim object with a launch tick and arrival
+tick, so it stays deterministic and in sync like everything else.
+
 **Scaling plan** (when factories get big): only tick buildings that can do something ("sleep"
 idle machines), belts as segments instead of per-tile objects, chunked rendering with
 MultiMesh per building type, LOD on Meshy models.
@@ -114,8 +185,8 @@ Evaluate both in milestone 3 and pick whichever is cleanest with current Godot.
 
 ## Milestones
 1. **Vertical slice (now):** walk, place miner/belt/smelter/storage, 4-player LAN co-op. ✅ skeleton
-2. **Fun check:** assemblers + 6–8 recipes, power, first Uplink order, save/load,
-   belt corners/splitters, deconstruct refunds, build menu. *Exit: is it fun for 1 hour solo
+2. **Fun check:** the Earth ↔ asteroid loop: Earth Base greybox, rocket travel, cargo hold,
+   Funding + Research, a contracts board, assemblers + 6–8 recipes, save/load, build menu. *Exit: is it fun for 1 hour solo
    and with 2 friends?* Iterate here until yes.
 3. **Steam co-op:** Steam lobbies/relay, invites, Steam Cloud saves. Art style decided; first
    Meshy machines in.
